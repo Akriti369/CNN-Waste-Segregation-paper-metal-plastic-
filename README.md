@@ -1,8 +1,6 @@
 ---
-title: Waste Classification with EfficientNetB0
+Title: Waste Classification with EfficientNetB0
 emoji: ♻️
-colorFrom: green
-colorTo: green
 sdk: docker
 pinned: false
 ---
