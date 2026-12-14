@@ -72,7 +72,6 @@ http://127.0.0.1:5000
 - `app.py`: Flask API & Model Loading Logic
 - `templates/`: HTML structures
 - `static/`: Modern CSS & JS logic
-- `waste_classification_model.h5`: The "Brain" (Trained Neural Network)
+- `best_weights.h5`: Trained EfficientNetB0 weights loaded by the Flask app.
 - `AI_Training_Source_Code/`: Original training scripts and data loaders
 
----
