@@ -1,5 +1,5 @@
 ---
-title: Waste Classification of Plastic Paper and Metal Using CNN Fine Tuning
+title: Waste Classification with EfficientNetB0
 emoji: ♻️
 colorFrom: green
 colorTo: green
@@ -7,71 +7,82 @@ sdk: docker
 pinned: false
 ---
 
-<div align="center">
-  <img src="https://img.icons8.com/isometric/512/bothe-recycle-bin.png" width="120" />
-  <h1>♻️ Waste Classification of Plastic, Paper and Metal Using CNN Fine Tuning</h1>
-  <p><strong>Deep Learning Engine using EfficientNetB0 with CNN Fine Tuning — 97% Accuracy</strong></p>
-  
-  [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-  [![TensorFlow 2.12](https://img.shields.io/badge/TensorFlow-2.12-orange.svg?style=flat-square&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
-  [![Flask](https://img.shields.io/badge/Flask-Web_UI-000000.svg?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-  [![EfficientNetB0](https://img.shields.io/badge/Architecture-EfficientNetB0-green.svg?style=flat-square)](https://arxiv.org/abs/1905.11946)
-</div>
+# ♻️ Waste Classification with EfficientNetB0
 
----
+A B.Tech mini-project that classifies an uploaded image as **metal, paper, or plastic**. The browser shows the predicted material, a score for each class, and a recycling tip.
 
-## 🌟 Project Overview
-This project presents a state-of-the-art waste classification system that identifies **Metal, Paper, and Plastic** waste using **CNN Fine Tuning** with the **EfficientNetB0** architecture, achieving an impressive **97% validation accuracy**.
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow_CPU-2.12-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.2-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Gunicorn-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-### ✨ Highlights
-- **UI:** A modern, glassmorphism-inspired web interface built with Flask and Vanilla CSS/JS.
-- **EfficientNetB0 Power:** High-accuracy classification with low computational overhead, optimized for cloud deployment.
-- **Real-Time Analysis:** Instant results with confidence scoring and recycling tips.
-- **Production-Ready:** Fully configured for deployment on Render.com with memory-optimized startup logic.
+## ✨ What it does
 
----
+- Accepts image uploads through a file picker or drag and drop.
+- Displays the top prediction and scores for all three waste categories.
+- Shows a recycling tip for the predicted material.
 
-## 🚀 Experience the UI
-The new web interface features:
-- 🎯 **Drag & Drop** image uploads.
-- 📊 **Animated Confidence Bars** showing the top 3 predictions.
-- 💡 **Smart Recycling Tips** based on the identified material.
-- 📱 **Fully Responsive** design for mobile and desktop presentation.
+## 🏗️ System architecture
 
----
+```mermaid
+flowchart LR
+    A[Browser image upload] --> B[Flask prediction endpoint]
+    B --> C[Decode RGB image and resize to 224 x 224]
+    C --> D[EfficientNetB0 inference]
+    W[best_weights.h5] --> D
+    D --> E[Metal, paper and plastic scores]
+    E --> F[Result and recycling tip in the browser]
+```
 
-## 🛠️ Technical Implementation
+The Flask app initializes the model on the first prediction request. The frontend uses HTML, CSS and JavaScript. TensorFlow runs on CPU, and the Dockerfile serves the app through Gunicorn on port `7860`.
 
-### Model Architecture
-The engine utilizes **EfficientNetB0**, which uses a compound scaling method to balance network depth and width. 
-- **Training Strategy:** Two-phase approach (Frozen Feature Extraction + Fine-Tuning).
-- **Optimization:** Adam optimizer with `ReduceLROnPlateau` and `EarlyStopping` callbacks.
-- **Accuracy:** `~96%` on the verified dataset.
+## 📊 Model evaluation
 
-### Deployment Stack
-- **Backend:** Flask (Python)
-- **Production Server:** Gunicorn (Optimized with 1 worker/4 threads for Render Free Tier)
-- **Environment:** `tensorflow-cpu` to fit within 512MB RAM limits.
+The checked-in [classification report](classification_report.txt) records **97% accuracy on 772 evaluated images**. The report does not identify the evaluation split. This number is not a guarantee for new photos.
 
----
+| Class | Precision | Recall | F1-score | Images |
+| --- | ---: | ---: | ---: | ---: |
+| Metal | 0.93 | 0.98 | 0.95 | 170 |
+| Paper | 0.98 | 0.98 | 0.98 | 263 |
+| Plastic | 0.98 | 0.96 | 0.97 | 339 |
 
-## 💻 Running Locally
+[Confusion matrix](confusion_matrix.png) · [ROC curve](roc_curve.png)
 
-### 1. Clone the Repository
+## 🚀 Quick start
+
+**Prediction setup:** The current app imports `AI_Training_Source_Code/model.py` and `AI_Training_Source_Code/data_loader.py`. These files are not included on `main`. Restore the original modules that match `best_weights.h5` before testing prediction from a fresh clone.
+
 ```bash
-git clone https://github.com/Akriti369/CNN-Waste-Segregation-paper-metal-plastic.git
-cd CNN-Waste-Segregation-paper-metal-plastic
-###2. Install Dependencies
-pip install -r requirements.txt
-###3. Run the Application
-python app.py
-###4. Open in Browser
-http://127.0.0.1:5000
----
-## 📂 Project Structure
-- `app.py`: Flask API & Model Loading Logic
-- `templates/`: HTML structures
-- `static/`: Modern CSS & JS logic
-- `best_weights.h5`: Trained EfficientNetB0 weights loaded by the Flask app.
-- `AI_Training_Source_Code/`: Original training scripts and data loaders
+git clone https://github.com/Akriti369/CNN-Waste-Segregation-paper-metal-plastic-.git
+cd CNN-Waste-Segregation-paper-metal-plastic-
+python -m venv .venv
+```
 
+Activate the environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux, use `source .venv/bin/activate`. Then run:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:7860`. Upload a sample image to check inference end to end. The homepage or `/health` response alone does not confirm the model has loaded.
+
+## 📂 Repository structure
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Flask routes, image preprocessing, and model loading |
+| `index.html`, `style.css`, `script.js` | Upload interface and prediction results |
+| `best_weights.h5` | Trained weights used by the app |
+| `requirements.txt`, `Dockerfile` | Python dependencies and container setup |
+| `classification_report.txt`, `confusion_matrix.png` | Saved evaluation results |
+
+## 🔍 Scope
+
+This prototype assigns one category to the entire image. It does not detect multiple items in one photo. Mixed materials or images unlike those used for training may be misclassified.
